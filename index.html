@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Snapments</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="script.js" defer></script>
+</head>
+<body>
+  <header>
+    <button id="back-to-feed" class="back-to-feed" type="button" aria-label="Back to posts" hidden>←</button>
+    <h1>Snapments</h1>
+  </header>
+
+  <main id="feed-view">
+    <section aria-labelledby="write-post-heading">
+      <h2 id="write-post-heading">Write a post</h2>
+      <form id="post-form">
+        <label for="post-text">What would you like to share?</label>
+        <textarea id="post-text" name="post" rows="4"></textarea>
+        <div class="post-image-picker">
+          <input id="post-image" name="image" type="file" accept="image/*" multiple aria-label="Upload photos">
+          <label class="upload-photo-button" for="post-image" data-tooltip="Upload images" title="Upload images">+</label>
+          <span id="selected-image-count" aria-live="polite"></span>
+        </div>
+        <p id="post-error" role="alert" hidden></p>
+        <button type="submit">Publish post</button>
+      </form>
+    </section>
+
+    <section aria-labelledby="feed-heading">
+      <div class="feed-toolbar">
+        <div>
+          <h2 id="feed-heading">Feed</h2>
+          <p id="feed-status" role="status" aria-live="polite">
+            A new post appears every two refreshes.
+          </p>
+        </div>
+        <div class="feed-controls">
+          <button id="refresh-feed" class="refresh-feed-button" type="button" aria-label="Refresh feed" title="Refresh feed">↻</button>
+          <button id="restart-feed" class="restart-feed-button" type="button">Restart</button>
+        </div>
+      </div>
+      <div id="post-feed" aria-live="polite"></div>
+    </section>
+  </main>
+
+  <main id="profile-view" hidden>
+    <section class="profile-card" aria-labelledby="profile-username">
+      <img id="profile-picture" class="profile-picture-large" alt="">
+      <div class="profile-details">
+        <h2 id="profile-username"></h2>
+        <p id="profile-bio"></p>
+        <p id="profile-post-count" class="profile-post-count"></p>
+      </div>
+    </section>
+
+    <section aria-labelledby="profile-posts-heading">
+      <h2 id="profile-posts-heading">Posts</h2>
+      <div id="profile-post-feed"></div>
+    </section>
+  </main>
+</body>
+</html>
